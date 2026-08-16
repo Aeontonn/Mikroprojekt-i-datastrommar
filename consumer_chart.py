@@ -18,7 +18,7 @@ def main() -> None:
         TOPIC,
         bootstrap_servers=KAFKA_BROKER,
         value_deserializer=lambda v: json.loads(v.decode("utf-8")),
-        auto_offset_reset="latest",
+        auto_offset_reset="earliest",
         group_id="chart-viewer",
     )
 
@@ -27,6 +27,10 @@ def main() -> None:
 
     plt.ion()
     fig, ax = plt.subplots(figsize=(10, 6))
+    ax.set_title("Realtids kryptopriser (CoinGecko -> Kafka)")
+    fig.canvas.manager.set_window_title("Kryptopriser - live")
+    plt.show(block=False)
+    plt.pause(0.1)
 
     print(f"Chart consumer started. Listening on topic '{TOPIC}'...")
 
